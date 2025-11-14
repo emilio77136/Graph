@@ -42,8 +42,8 @@ void createAdjacencyMatrix(){
 	cout << "(Note: Self-loops are allowed, eg., 2 2)\n)";
 
 	for(int i = 0; i < e; i++){
-		int u,w;
-		cin >> u >>w;
+		int u,w,weight;
+		cin >> u >>w>>weight;
 
 	if(u < 0 || u >= v || w < 0 || w>=v){
 		cout << "Invalid edge("<< u << " " << w << "). Vertices must be between 0 and " << v-1 << " .\n";
@@ -54,15 +54,15 @@ void createAdjacencyMatrix(){
 
 	if(u == w){
 		cout << "Self-loop detected at vertex " << u << "\n";
-		adjMatrix[u][w] = 1;
+		adjMatrix[u][w] = weight;
 	}else{
-	adjMatrix[u][w] = 1;
-	adjMatrix[w][u] = 1;
+	adjMatrix[u][w] = weight;
+	adjMatrix[w][u] = weight;
 
 	}
 	}
 
-	cout << "Adjacency Matrix: \n";
+	cout << "\n Adjacency Matrix (0 means no edge):  \n";
 	cout << "   ";
 	for(int i = 0; i < v; i++){
 		cout << i << " ";
@@ -99,13 +99,19 @@ void createAdjacencyList(){
 	cout << "(Note: self-loops are allowed, eg., 2 2)\n";
 
 	for(int i = 0; i < e; i++){
-		int u, w;
-		cin  >> u >> w;
+		int u, w, weight;
+		cin  >> u >> w >> weight;
 		
 		if(u < 0 ||u  >= v || w < 0 || w>= v){
 			cout << "Invalid edge (" << u << " " << w << "). Vertices must be between 0 and " << v-1 << ".\n";
 			i--;
 			continue;
+		}
+
+		if(weight <= 0){
+		cout << "Invalid weight. Weight must be positive.\n";
+		i--;
+		continue;
 		}
 
 		if( u == w){
@@ -131,7 +137,7 @@ void createAdjacencyList(){
 			cout << i << ": ";
 			Node* temp = adjList[i];
 			while(temp){
-				cout << temp->vertex << " -> ";
+				cout << "(" temp->vertex << ", w:  " <<temp->weight << ") ->";
 				temp = temp->next;
 			}
 		cout << "nullptr" << endl;
