@@ -38,19 +38,41 @@ void createAdjacencyMatrix(){
 
 	vector<vector<int>>  adjMatrix(v, vector<int>(v,0));
 
-
 	cout << "Enter edges (u v) where u and v are vertex indices:\n";
+	cout << "(Note: Self-loops are allowed, eg., 2 2)\n)";
+
 	for(int i = 0; i < e; i++){
-		int u,v;
-		cin >> u >> v;
-		adjMatrix[u][v] = 1;
-		adjMatrix[v][u] = 1;
+		int u,w;
+		cin >> u >>w;
+
+	if(u < 0 || u >= v || w < 0 || w>=v){
+		cout << "Invalid edge("<< u << " " << w << "). Vertices must be between 0 and " << v-1 << " .\n";
+		i--;
+		continue;
+	}
+
+
+	if(u == w){
+		cout << "Self-loop detected at vertex " << u << "\n";
+		adjMatrix[u][w] = 1;
+	}else{
+	adjMatrix[u][w] = 1;
+	adjMatrix[w][u] = 1;
+
+	}
 	}
 
 	cout << "Adjacency Matrix: \n";
+	cout << "   ";
 	for(int i = 0; i < v; i++){
-		for(int j = 0; j < v; j++){
-			cout << adjMatrix[i][j] << " ";
+		cout << i << " ";
+	}
+	cout << "\n";
+
+	for(int i = 0; i < v; i++){
+		cout << i << ": ";
+		for(int j =0;j < v; j++){
+			cout << adjMatrix[i][j] << " " ;
 		}
 	cout << endl;
 	}
@@ -74,23 +96,39 @@ void createAdjacencyList(){
 	vector<Node*>adjList(v, nullptr);
 
 	cout << "Enter edges(u v) where u and v are vertex indices:\n";
-	for(int i = 0; i < e; i++){
-		int u, v;
-		cin  >> u >> v;
+	cout << "(Note: self-loops are allowed, eg., 2 2)\n";
 
+	for(int i = 0; i < e; i++){
+		int u, w;
+		cin  >> u >> w;
+		
+		if(u < 0 ||u  >= v || w < 0 || w>= v){
+			cout << "Invalid edge (" << u << " " << w << "). Vertices must be between 0 and " << v-1 << ".\n";
+			i--;
+			continue;
+		}
+
+		if( u == w){
+			cout << "Self-loop detected at vertex " << u << "\n";
+			Node* newNode = new Node();
+			newNode->vertex = u;
+			newNode->next = adjList[u];
+			adjList[u] = newNode;
+		}else{
 		Node* newNode = new Node();
-		newNode->vertex = v;
+		newNode->vertex = w;
 		newNode->next = adjList[u];
 		adjList[u] = newNode;
 
 		newNode = new Node();
 		newNode->vertex = u;
-		newNode->next = adjList[v];
-		adjList[v] = newNode;
-		
+		newNode->next = adjList[w];
+		adjList[w] = newNode;
+		}
+
 		cout << "Adjacency List:\n";
 		for(int i = 0; i < v; i++){
-			cout << i << " ";
+			cout << i << ": ";
 			Node* temp = adjList[i];
 			while(temp){
 				cout << temp->vertex << " -> ";
@@ -111,5 +149,6 @@ void createAdjacencyList(){
 		}
 	cout << "Memory cleaned up successfully.\n";
 }
+
 
 }
