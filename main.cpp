@@ -31,15 +31,30 @@ int main(){
 void createAdjacencyMatrix(){
 
 	int v, e;
+	char graphType;
+	bool isDirected;
+
 	cout << "Enter number of verticies: ";
 	cin >> v;
 	cout << "Enter number of edges: ";
 	cin >> e;
+	cout << "Is the graph directed? (y/n): ";
+	cin >> graphType;
+	
+	isDirected = (graphType == 'y' || graphType == 'Y');
+	if(isDirected){
+		cout << "Creating a Directed graph...\n";
+	}else{
+		cout << "Creating an Undirected graph...\n";
+	}
 
 	vector<vector<int>>  adjMatrix(v, vector<int>(v,0));
 
-	cout << "Enter edges (u v) where u and v are vertex indices:\n";
-	cout << "(Note: Self-loops are allowed, eg., 2 2)\n)";
+	cout << "Enter edges (u v weight) where u and v are vertex indices:\n";
+	if(isDirected){
+		cout << "(Edge direction: u -> v)\n";
+	}
+	cout << "(Note: Self-loops are allowed, eg., 2 2 5)\n";
 
 	for(int i = 0; i < e; i++){
 		int u,w,weight;
@@ -50,15 +65,22 @@ void createAdjacencyMatrix(){
 		i--;
 		continue;
 	}
-
+	
+	if(weight <=0){
+		cout << "Invalid weight. Weight must be positive";
+		i--;
+		continue;
+	}
 
 	if(u == w){
 		cout << "Self-loop detected at vertex " << u << "\n";
 		adjMatrix[u][w] = weight;
 	}else{
 	adjMatrix[u][w] = weight;
-	adjMatrix[w][u] = weight;
 
+	if(!isDirected){
+		adjMatrix[w][u] = weight;
+	}
 	}
 	}
 
@@ -76,6 +98,11 @@ void createAdjacencyMatrix(){
 		}
 	cout << endl;
 	}
+
+	if(isDirected){
+		cout << "\n(Row i, Column j represents edge from vertex i to vertex j)\n";
+
+	}
 }
 
 
@@ -83,20 +110,35 @@ void createAdjacencyMatrix(){
 void createAdjacencyList(){
 
 	int v,e;
+	char graphType;
+	bool isDirected;
+
 	cout << "Enter number of vertices: ";
 	cin >> v;
 	cout << "Enter number of edges: ";
 	cin >> e;
+	cout << "Is the graph directed(y/n): ";
+	cin >> graphType;
 
+	isDirected = (graphType == 'y' || graphType == 'Y');
+	if(isDirected){
+		cout << "Creating a directed graph...\n";
+	}else{
+		cout << "creating an undirected graph...\n";
+	}
 	struct Node{
 		int vertex;
+		int weight;
 		Node* next;
 	};
 
 	vector<Node*>adjList(v, nullptr);
 
 	cout << "Enter edges(u v) where u and v are vertex indices:\n";
-	cout << "(Note: self-loops are allowed, eg., 2 2)\n";
+	if(isDirected){
+		cout << "(Edge direction: u -> v)\n";
+	}
+	cout << "(Note: self-loops are allowed, eg., 2 2 5)\n";
 
 	for(int i = 0; i < e; i++){
 		int u, w, weight;
@@ -118,29 +160,39 @@ void createAdjacencyList(){
 			cout << "Self-loop detected at vertex " << u << "\n";
 			Node* newNode = new Node();
 			newNode->vertex = u;
+			newNode->weight = weight;
 			newNode->next = adjList[u];
 			adjList[u] = newNode;
 		}else{
 		Node* newNode = new Node();
 		newNode->vertex = w;
+		newNode->weight = weight;
 		newNode->next = adjList[u];
 		adjList[u] = newNode;
 
+		if(!isDirected){
 		newNode = new Node();
 		newNode->vertex = u;
+		newNode->weight = weight;
 		newNode->next = adjList[w];
 		adjList[w] = newNode;
 		}
-
+           }
+	}
 		cout << "Adjacency List:\n";
 		for(int i = 0; i < v; i++){
 			cout << i << ": ";
 			Node* temp = adjList[i];
 			while(temp){
-				cout << "(" temp->vertex << ", w:  " <<temp->weight << ") ->";
+				cout << "(" << temp->vertex << ", w:  " <<temp->weight << ") ->";
 				temp = temp->next;
 			}
 		cout << "nullptr" << endl;
+		}
+
+		if(isDirected){
+			cout << "\n(Vertex i's list shows all vertices reachable from vertex i)\n";
+
 		}
 
 		cout << "\nCleaning up memory...\n";
@@ -157,4 +209,3 @@ void createAdjacencyList(){
 }
 
 
-}
