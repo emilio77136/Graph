@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <climits>
 using namespace std;
 
 
@@ -50,6 +51,12 @@ void createAdjacencyMatrix(){
 
 	vector<vector<int>>  adjMatrix(v, vector<int>(v,0));
 
+	int totalWeight = 0;
+	int minWeight = INT_MAX;
+	int maxWeight = INT_MIN;
+	int minU = -1, minV = -1;
+	int maxU = -1, maxV = -1;
+
 	cout << "Enter edges (u v weight) where u and v are vertex indices:\n";
 	if(isDirected){
 		cout << "(Edge direction: u -> v)\n";
@@ -70,6 +77,19 @@ void createAdjacencyMatrix(){
 		cout << "Invalid weight. Weight must be positive";
 		i--;
 		continue;
+	}
+
+
+	totalWeight += weight;
+	if(weight < minWeight){
+		minWeight = weight;
+		minU = u;
+		minV = w;
+	}
+	if(weight > maxWeight){
+		maxWeight = weight;
+		maxU = u;
+		maxV = w;
 	}
 
 	if(u == w){
@@ -103,6 +123,18 @@ void createAdjacencyMatrix(){
 		cout << "\n(Row i, Column j represents edge from vertex i to vertex j)\n";
 
 	}
+
+	cout << "\n=== Graph Statistics ===\n";
+	cout << "Total Number of edges: " << e << "\n";
+	cout << "Total weight of all edges: " << totalWeight << "\n";
+	
+	if(e > 0){
+		cout << "Average edge weight: " << (double)totalWeight / e << "\n";
+		cout << "Minimun weight edge: " << minWeight <<  " (from vertex "  << minU << " to vertex " << minV << ")\n)";
+		cout << "Maximun weight edge: " << maxWeight << " (from vertex " maxU << " to vertex " << maxV << ")\n";
+	}
+
+
 }
 
 
@@ -134,6 +166,12 @@ void createAdjacencyList(){
 
 	vector<Node*>adjList(v, nullptr);
 
+	int totalWeight = 0;
+	int minWEIGHT = INT_MAX;
+	int maxWeight = INT_MIN;
+	int minU = -1, minV = -1;
+	int maxU = -1, maxV = -1;
+
 	cout << "Enter edges(u v) where u and v are vertex indices:\n";
 	if(isDirected){
 		cout << "(Edge direction: u -> v)\n";
@@ -154,6 +192,18 @@ void createAdjacencyList(){
 		cout << "Invalid weight. Weight must be positive.\n";
 		i--;
 		continue;
+		}
+
+		totalWeight += weight;
+		if(weight < minWeight){
+			minWeight = weight;
+			minU = u;
+			minV = w;
+		}
+		if(weight > maxWeight){
+			maxWeight = weight;
+			maxU = u;
+			maxV = w;
 		}
 
 		if( u == w){
@@ -194,6 +244,15 @@ void createAdjacencyList(){
 			cout << "\n(Vertex i's list shows all vertices reachable from vertex i)\n";
 
 		}
+
+		cout << "\n===Graph Statistics ===\n";
+		cout << "Total number of edges: " << e << "\n";
+		cout << "Total weight of all edges: " << totalWeight <<  "\n";
+		
+		if(e > 0){
+			cout << "Average edge weight : " << (double)totalWeight / e << "\n";
+			cout << "Minimun weight edge: " << minWeight << " (from vertex " << minU << "to vertex " << minV << ")\n";
+			cout << "Maximun weight edge: " << maxWeight << " (from vertex " << maxU << " to vertex " << maxV << ")\n";
 
 		cout << "\nCleaning up memory...\n";
 		for(int i = 0; i < v; i++){
